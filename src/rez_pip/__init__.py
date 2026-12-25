@@ -14,7 +14,7 @@ command_behavior = {
 }
 
 
-def setup_parser(parser: argparse.ArgumentParser) -> None:
+def setup_parser(parser: argparse.ArgumentParser, completions: bool = False) -> None:
     import rez_pip.cli
 
     rez_pip.cli._setupParser(parser, fromRez=True)
