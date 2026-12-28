@@ -409,3 +409,12 @@ def test_list_plugins(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFix
 rez_pip.PySide6    cleanup, groupPackages, patches, postPipResolve, prePipResolve
 rez_pip.shiboken6  cleanup
 """
+
+
+@pytest.mark.parametrize("kwargs", [{}, {"completions": True}])
+def test_rez_setup_parser(kwargs):
+    # rez passes completions=True when it completes the command line
+    parser = argparse.ArgumentParser()
+    rez_pip.setup_parser(parser, **kwargs)
+
+    assert parser.parse_args(["requests"]).packages == ["requests"]
